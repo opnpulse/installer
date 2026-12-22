@@ -57,3 +57,16 @@ A stream cannot have more replicas than there are nodes.
 1
 {{- end -}}
 {{- end }}
+
+{{/*
+Helm cannot upgrade a release whose stored manifest uses a version the cluster no longer serves, so prefer v1.
+*/}}
+{{- define "otel-nats.tcpRouteVersion" -}}
+{{- if .Capabilities.APIVersions.Has "gateway.networking.k8s.io/v1/TCPRoute" -}}
+v1
+{{- else if .Capabilities.APIVersions.Has "gateway.networking.k8s.io/v1alpha2/TCPRoute" -}}
+v1alpha2
+{{- else -}}
+v1
+{{- end -}}
+{{- end }}

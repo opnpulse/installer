@@ -99,3 +99,18 @@ Returns whether the OpenShift distribution is used
 {{- define "distro.openshift" -}}
 {{- or (.Capabilities.APIVersions.Has "project.openshift.io/v1/Project") .Values.distro.openshift -}}
 {{- end }}
+
+{{/*
+Helm cannot upgrade a release whose stored manifest uses a version the cluster no longer serves, so prefer v1.
+*/}}
+{{- define "prom-label-proxy.tlsRouteVersion" -}}
+{{- if .Capabilities.APIVersions.Has "gateway.networking.k8s.io/v1/TLSRoute" -}}
+v1
+{{- else if .Capabilities.APIVersions.Has "gateway.networking.k8s.io/v1alpha3/TLSRoute" -}}
+v1alpha3
+{{- else if .Capabilities.APIVersions.Has "gateway.networking.k8s.io/v1alpha2/TLSRoute" -}}
+v1alpha2
+{{- else -}}
+v1
+{{- end -}}
+{{- end }}
