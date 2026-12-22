@@ -66,7 +66,7 @@ spec:
 
 ---
 
-apiVersion: gateway.networking.k8s.io/v1alpha2
+apiVersion: gateway.networking.k8s.io/{{ include "prom-label-proxy.tlsRouteVersion" . }}
 kind: TLSRoute
 metadata:
   name: prom-label-proxy-mtls-route
