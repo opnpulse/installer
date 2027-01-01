@@ -15,7 +15,7 @@ image:
   name: "ghcr.io/opnpulse/perses"
 
   # -- Overrides the image tag whose default is the chart appVersion.
-  version: "v2026.4.24"
+  version: "v2026.12.2"
 
   # -- Default image pull policy
   pullPolicy: Always
